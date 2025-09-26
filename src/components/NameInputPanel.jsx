@@ -9,9 +9,7 @@ export function NameInputPanel({ onAddNames, onReset, totalCount }) {
 
   const handleFileChange = async (event) => {
     const file = event.target.files?.[0]
-    if (!file) {
-      return
-    }
+    if (!file) return
 
     if (!ACCEPTED_TYPES.includes(file.type) && !file.name.endsWith('.txt')) {
       setFeedback('Use um arquivo .txt com um nome por linha.')
@@ -22,7 +20,7 @@ export function NameInputPanel({ onAddNames, onReset, totalCount }) {
     const names = parseNamesFromText(text)
 
     if (!names.length) {
-      setFeedback('Nenhum nome válido encontrado no arquivo.')
+      setFeedback('Nenhum nome valido encontrado no arquivo.')
       return
     }
 
@@ -34,7 +32,7 @@ export function NameInputPanel({ onAddNames, onReset, totalCount }) {
   const handleManualSubmit = () => {
     const names = parseNamesFromText(manualNames)
     if (!names.length) {
-      setFeedback('Digite ao menos um nome válido.')
+      setFeedback('Digite ao menos um nome valido.')
       return
     }
 
@@ -79,10 +77,8 @@ export function NameInputPanel({ onAddNames, onReset, totalCount }) {
             onChange={(event) => setManualNames(event.target.value)}
             rows={5}
             className="h-full w-full rounded-2xl border border-primary/20 bg-white/70 p-4 text-sm text-slate-800 shadow-inner"
-            placeholder="Ana
-Beatriz
-Carlos"
-            aria-label="Área para digitar nomes"
+            placeholder={`Ana\nBeatriz\nCarlos`}
+            aria-label="Area para digitar nomes"
           />
           <button
             type="button"
@@ -101,3 +97,4 @@ Carlos"
     </section>
   )
 }
+
